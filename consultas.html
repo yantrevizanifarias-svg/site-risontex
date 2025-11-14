@@ -1,0 +1,91 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+<meta charset="UTF-8">
+<title>Consultas</title>
+<link rel="stylesheet" href="style.css">
+</head>
+
+<body>
+
+<header><h1>Agendamento de Consultas</h1></header>
+
+<div class="container">
+<div class="card">
+
+<h2>Marcar Nova Consulta</h2>
+
+<form id="agendaForm">
+    <label>Paciente:</label>
+    <input id="paciente" required>
+
+    <label>Data:</label>
+    <input type="date" id="data" required>
+
+    <label>Horário:</label>
+    <select id="hora" required>
+        <option value="">Selecione...</option>
+        <option>08:00</option>
+        <option>09:00</option>
+        <option>10:00</option>
+        <option>11:00</option>
+        <option>14:00</option>
+        <option>15:00</option>
+        <option>16:00</option>
+    </select>
+
+    <button type="submit">Marcar Consulta</button>
+</form>
+
+</div>
+
+<div class="card">
+
+<h2>Consultas Agendadas</h2>
+
+<input type="date" id="filtroData" onchange="filtrar()">
+
+<table id="tabelaAgenda">
+<tr><th>Paciente</th><th>Data</th><th>Hora</th><th>Ações</th></tr>
+</table>
+
+</div>
+
+</div>
+
+<script>
+document.getElementById("agendaForm").addEventListener("submit", function(e){
+    e.preventDefault();
+
+    let tabela = document.getElementById("tabelaAgenda");
+    let linha = tabela.insertRow();
+    linha.classList.add("consulta");
+
+    linha.innerHTML = `
+        <td>${paciente.value}</td>
+        <td>${data.value}</td>
+        <td>${hora.value}</td>
+        <td>
+            <button onclick="desmarcar(this)">Desmarcar</button>
+        </td>
+    `;
+
+    this.reset();
+});
+
+function desmarcar(btn){
+    btn.parentElement.parentElement.remove();
+}
+
+function filtrar(){
+    let termo = document.getElementById("filtroData").value;
+    let linhas = document.getElementsByClassName("consulta");
+
+    for(let l of linhas){
+        l.style.display = l.innerText.includes(termo) || termo === "" ? "" : "none";
+    }
+}
+</script>
+
+</body>
+</html>
